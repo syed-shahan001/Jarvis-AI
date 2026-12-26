@@ -1680,19 +1680,31 @@
         <input id="key-input" class="hud-input" type="password" placeholder="Paste your Gemini API key here (AQ... or AIza...)" autocomplete="off" spellcheck="false">
         <button class="key-solid" id="key-connect" type="button">CONNECT BRAIN</button>
       </div>
-      <div class="key-row" id="key-online" hidden>
-        <span id="key-badge">BRAIN ONLINE &#10003;</span>
-        <span id="voice-status">Ready</span>
-        <div class="mode-switch" role="group" aria-label="Agent Sub-System Mode">
-          <button class="mode-btn" data-mode="scout" type="button" title="Scout: deep research & web grounding">Scout</button>
-          <button class="mode-btn active" data-mode="operator" type="button" title="Operator: coding, Holo-Canvas & execution">Operator</button>
-          <button class="mode-btn" data-mode="advisor" type="button" title="Advisor: planning, strategy & Goals">Advisor</button>
+       <details id="sys-drawer" style="position: fixed; top: 14px; right: 14px; z-index: 9999; font-family: inherit;">
+        <summary style="list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(15, 10, 5, 0.88); border: 1px solid rgba(255, 157, 0, 0.6); color: #ffae34; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);">
+          <span>⚙ SYSTEM CONTROLS</span>
+        </summary>
+
+        <div class="key-row" id="key-online" hidden style="margin-top: 8px; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 250px; padding: 14px; border-radius: 12px; background: rgba(12, 8, 4, 0.95); border: 1px solid rgba(255, 157, 0, 0.45); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span id="key-badge">BRAIN ONLINE ✓</span>
+            <span id="voice-status" style="font-size: 12px; opacity: 0.85;">Ready</span>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="Agent Sub-System Mode" style="display: flex; width: 100%; justify-content: space-between;">
+            <button class="mode-btn" data-mode="scout" type="button" title="Scout: deep research & web grounding" style="flex: 1;">Scout</button>
+            <button class="mode-btn active" data-mode="operator" type="button" title="Operator: coding, Holo-Canvas & execution" style="flex: 1;">Operator</button>
+            <button class="mode-btn" data-mode="advisor" type="button" title="Advisor: planning, strategy & Goals" style="flex: 1;">Advisor</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+            <button class="hud-btn" id="ground-btn" type="button" title="Toggle live Google Search grounding">WEB: ON</button>
+            <button class="hud-btn" id="sfx-btn" type="button" title="Toggle Web Audio sci-fi telemetry chimes">SFX: ON</button>
+            <button class="hud-btn" id="stop-btn" type="button">Stop</button>
+            <button class="hud-btn" id="key-change" type="button">Change Key</button>
+          </div>
         </div>
-        <button class="hud-btn" id="ground-btn" type="button" title="Toggle live Google Search grounding">WEB: ON</button>
-        <button class="hud-btn" id="sfx-btn" type="button" title="Toggle Web Audio sci-fi telemetry chimes">SFX: ON</button>
-        <button class="hud-btn" id="stop-btn" type="button">Stop</button>
-        <button class="hud-btn" id="key-change" type="button">Change Key</button>
-      </div>
+      </details>
       <div id="key-msg" role="status"></div>
     </div>
 
