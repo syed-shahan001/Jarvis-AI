@@ -810,6 +810,30 @@
       filter: drop-shadow(0 0 6px rgba(255, 123, 0, 0.75));
     }
 
+    /* System Controls drawer (floating, does not affect HUD layout) */
+    #sys-drawer {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(390px, 92vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      z-index: 120;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      border: 1px solid var(--gold);
+      background: rgba(10, 8, 6, 0.96);
+    }
+    .sys-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sys-head strong { font-size: 12px; letter-spacing: 0.14em; color: var(--gold); }
+    #sys-drawer label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); }
+    .sys-note { font-size: 10.5px; color: var(--text-dim); line-height: 1.45; }
+    #el-status { font-size: 11px; color: var(--gold); min-height: 1.4em; overflow-wrap: anywhere; }
+
     /* Keybar SFX button */
     #sfx-btn.muted {
       color: var(--text-dim);
@@ -1679,33 +1703,38 @@
         <label class="key-label" for="key-input">GEMINI API KEY:</label>
         <input id="key-input" class="hud-input" type="password" placeholder="Paste your Gemini API key here (AQ... or AIza...)" autocomplete="off" spellcheck="false">
         <button class="key-solid" id="key-connect" type="button">CONNECT BRAIN</button>
+        <button class="hud-btn sys-open" type="button" title="System Controls: voice settings" aria-label="System Controls">&#9881;</button>
       </div>
-       <details id="sys-drawer" style="position: fixed; top: 14px; right: 14px; z-index: 9999; font-family: inherit;">
-        <summary style="list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(15, 10, 5, 0.88); border: 1px solid rgba(255, 157, 0, 0.6); color: #ffae34; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);">
-          <span>⚙ SYSTEM CONTROLS</span>
-        </summary>
-
-        <div class="key-row" id="key-online" hidden style="margin-top: 8px; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 250px; padding: 14px; border-radius: 12px; background: rgba(12, 8, 4, 0.95); border: 1px solid rgba(255, 157, 0, 0.45); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px);">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <span id="key-badge">BRAIN ONLINE ✓</span>
-            <span id="voice-status" style="font-size: 12px; opacity: 0.85;">Ready</span>
-          </div>
-
-          <div class="mode-switch" role="group" aria-label="Agent Sub-System Mode" style="display: flex; width: 100%; justify-content: space-between;">
-            <button class="mode-btn" data-mode="scout" type="button" title="Scout: deep research & web grounding" style="flex: 1;">Scout</button>
-            <button class="mode-btn active" data-mode="operator" type="button" title="Operator: coding, Holo-Canvas & execution" style="flex: 1;">Operator</button>
-            <button class="mode-btn" data-mode="advisor" type="button" title="Advisor: planning, strategy & Goals" style="flex: 1;">Advisor</button>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-            <button class="hud-btn" id="ground-btn" type="button" title="Toggle live Google Search grounding">WEB: ON</button>
-            <button class="hud-btn" id="sfx-btn" type="button" title="Toggle Web Audio sci-fi telemetry chimes">SFX: ON</button>
-            <button class="hud-btn" id="stop-btn" type="button">Stop</button>
-            <button class="hud-btn" id="key-change" type="button">Change Key</button>
-          </div>
+      <div class="key-row" id="key-online" hidden>
+        <span id="key-badge">BRAIN ONLINE &#10003;</span>
+        <span id="voice-status">Ready</span>
+        <div class="mode-switch" role="group" aria-label="Agent Sub-System Mode">
+          <button class="mode-btn" data-mode="scout" type="button" title="Scout: deep research & web grounding">Scout</button>
+          <button class="mode-btn active" data-mode="operator" type="button" title="Operator: coding, Holo-Canvas & execution">Operator</button>
+          <button class="mode-btn" data-mode="advisor" type="button" title="Advisor: planning, strategy & Goals">Advisor</button>
         </div>
-      </details>
+        <button class="hud-btn" id="ground-btn" type="button" title="Toggle live Google Search grounding">WEB: ON</button>
+        <button class="hud-btn" id="sfx-btn" type="button" title="Toggle Web Audio sci-fi telemetry chimes">SFX: ON</button>
+        <button class="hud-btn sys-open" type="button" title="System Controls: voice settings" aria-label="System Controls">&#9881;</button>
+        <button class="hud-btn" id="stop-btn" type="button">Stop</button>
+        <button class="hud-btn" id="key-change" type="button">Change Key</button>
+      </div>
       <div id="key-msg" role="status"></div>
+    </div>
+
+    <!-- SYSTEM CONTROLS DRAWER (keys live in this browser's localStorage only) -->
+    <div id="sys-drawer" class="glass" role="dialog" aria-label="System Controls" hidden>
+      <div class="sys-head">
+        <strong>&#9881; SYSTEM CONTROLS</strong>
+        <button class="hud-btn" id="sys-close" type="button">Close</button>
+      </div>
+      <label for="el-key-input">ELEVENLABS API KEY</label>
+      <input id="el-key-input" class="hud-input" type="password" placeholder="Leave empty to use the browser voice" autocomplete="off" spellcheck="false">
+      <label for="el-voice-input">VOICE ID</label>
+      <input id="el-voice-input" class="hud-input" type="text" autocomplete="off" spellcheck="false">
+      <button class="hud-btn" id="el-test" type="button">Test Voice</button>
+      <div id="el-status" role="status"></div>
+      <div class="sys-note">Saved automatically, only in this browser. Never written into the site's files. Each spoken reply uses ElevenLabs credits.</div>
     </div>
 
     <!-- LEFT STACK: BUGLE/ANSWERS, HOLO-CANVAS, GOALS, PROTOCOLS, NEURAL VAULT -->
@@ -3300,7 +3329,9 @@
         // Multi-harmonic formant modulation envelope + onboundary syllable pulses
         voiceCore.boundaryPulse *= Math.exp(-dt * 7.2);
         let targetEnergy = 0;
-        if (voiceCore.speaking) {
+        if (voiceCore.speaking && voiceCore.readLevel) {
+          targetEnergy = voiceCore.readLevel();
+        } else if (voiceCore.speaking) {
           const phrasing = 0.55 + 0.45 * Math.sin(elapsed * 2.15 + 0.4);
           const syllables = Math.pow(Math.max(0, Math.sin(elapsed * 11.4) * 0.65 + Math.sin(elapsed * 7.1 + 1.1) * 0.45 + 0.25), 1.35);
           const formant = 0.5 + 0.5 * Math.sin(elapsed * 18.7 + Math.sin(elapsed * 3.3) * 1.4);
@@ -3497,7 +3528,9 @@
         voiceCore.shock *= Math.exp(-dt * 2.1);
 
         let target = 0;
-        if (voiceCore.speaking) {
+        if (voiceCore.speaking && voiceCore.readLevel) {
+          target = voiceCore.readLevel();
+        } else if (voiceCore.speaking) {
           target = Math.min(1.15, Math.max(0.32 + 0.35 * Math.abs(Math.sin(t * 9.5)), voiceCore.boundaryPulse));
         } else if (voiceCore.thinking) {
           target = 0.2 + 0.08 * Math.sin(t * 5.2);
@@ -5829,8 +5862,13 @@
 
       function pickVoice() {
         if (!synth) return null;
-        const voices = synth.getVoices();
+        let voices = synth.getVoices();
         if (!voices.length) return cachedVoice;
+        // Network voices (e.g. "Google UK English Male") are silent offline
+        if (navigator.onLine === false) {
+          const local = voices.filter((v) => v.localService);
+          if (local.length) voices = local;
+        }
         const wanted = [
           /Google UK English Male/i,
           /Microsoft Ryan Online \(Natural\)/i,
@@ -5851,6 +5889,8 @@
       }
       function stopSpeaking() {
         speechRun++;
+        if (elJob) elNote('Stopped.');
+        releaseEleven();
         clearTimeout(speechSafetyTimer);
         if (speaking) lastSpokeAt = Date.now();
         speaking = false;
@@ -5858,31 +5898,243 @@
         liveUtterances = [];
         if (synth) synth.cancel();
       }
+      // ---- ElevenLabs streaming voice (optional; browser voice is the fallback)
+      const EL_KEY_STORE = 'jarvis_el_key';
+      const EL_VOICE_STORE = 'jarvis_el_voice';
+      const EL_DEFAULT_VOICE = '7p1Ofvcwsv7UBPoFNcpI';
+      const EL_STALL_MS = 7000;
+      let elAudio = null, elAnalyser = null, elSamples = null, elJob = null;
+
+      const elKey = () => (storeGet(EL_KEY_STORE) || '').trim();
+      const elVoiceId = () => (storeGet(EL_VOICE_STORE) || '').trim() || EL_DEFAULT_VOICE;
+      function elNote(msg) { if ($('el-status')) $('el-status').textContent = msg; }
+
+      // Creates/resumes the audio context. Separate from getAudioCtx() so SFX: OFF does not mute the voice.
+      function voiceCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) {
+          try { audioCtx = new AC(); } catch (e) { return null; }
+        }
+        if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      async function ensureVoiceGraph() {
+        const ctx = voiceCtx();
+        if (!ctx) throw new Error('Web Audio is unavailable');
+        if (ctx.state !== 'running') {
+          await Promise.race([ctx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 300))]);
+        }
+        if (ctx.state !== 'running') throw new Error('the browser blocks audio until you click the page');
+        if (!elAudio) {
+          const audio = new Audio();
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 1024;
+          ctx.createMediaElementSource(audio).connect(analyser);
+          analyser.connect(ctx.destination);
+          elSamples = new Uint8Array(analyser.fftSize);
+          elAnalyser = analyser;
+          elAudio = audio;
+        }
+      }
+      function readVoiceLevel() {
+        elAnalyser.getByteTimeDomainData(elSamples);
+        let sum = 0;
+        for (let i = 0; i < elSamples.length; i++) {
+          const v = (elSamples[i] - 128) / 128;
+          sum += v * v;
+        }
+        return Math.min(1.15, Math.sqrt(sum / elSamples.length) * 4.5);
+      }
+      function releaseEleven() {
+        const job = elJob;
+        if (!job) return;
+        elJob = null;
+        job.controller.abort();
+        clearInterval(job.watchdog);
+        if (window.__jarvisCore) window.__jarvisCore.readLevel = null;
+        if (elAudio) {
+          elAudio.onplaying = elAudio.onended = elAudio.onerror = null;
+          elAudio.pause();
+          elAudio.removeAttribute('src');
+          elAudio.load();
+        }
+        if (job.url) URL.revokeObjectURL(job.url);
+      }
+      // What is left to say if playback dies part-way: restart at the interrupted sentence
+      function unspokenText(text, seconds) {
+        const heardChars = seconds * 15;
+        let end = 0;
+        const sentences = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+        for (let i = 0; i < sentences.length; i++) {
+          end += sentences[i].length;
+          if (end > heardChars) return sentences.slice(i).join('').trim();
+        }
+        return '';
+      }
+      async function elErrorText(res) {
+        let detail = '';
+        try {
+          const body = await res.json();
+          const d = body && body.detail;
+          detail = typeof d === 'string' ? d : (d && (d.message || d.status)) || '';
+        } catch (e) {}
+        return 'ElevenLabs HTTP ' + res.status + (detail ? ': ' + detail : '');
+      }
+      function appendChunk(buffer, chunk) {
+        return new Promise((resolve, reject) => {
+          buffer.addEventListener('updateend', resolve, { once: true });
+          try { buffer.appendBuffer(chunk); } catch (e) { reject(e); }
+        });
+      }
+
+      function beginSpeech(clean) {
+        speaking = true;
+        spokenWords = new Set(words(clean));
+        setStatus('Speaking');
+        syncMicBtn();
+        if (voiceAllowed) startRecognizer();
+      }
+      function finishSpeech(run) {
+        if (run !== speechRun) return;
+        clearTimeout(speechSafetyTimer);
+        releaseEleven();
+        speaking = false;
+        syncCoreState({ speaking: false });
+        lastSpokeAt = Date.now();
+        liveUtterances = [];
+        setStatus(armed ? 'Listening' : 'Ready');
+        syncMicBtn();
+        if (!needMic()) stopRecognizer();
+      }
+
+      function speakEleven(clean, key) {
+        const run = ++speechRun;
+        const job = { controller: new AbortController(), url: '', watchdog: 0, started: false, broken: '', bytes: 0 };
+        elJob = job;
+        beginSpeech(clean);
+        elNote('Contacting ElevenLabs...');
+
+        const fallBack = (reason) => {
+          if (run !== speechRun || elJob !== job) return;
+          const rest = job.started ? unspokenText(clean, elAudio.currentTime) : clean;
+          elNote(reason + '. Using the browser voice.');
+          if (!rest) { finishSpeech(run); return; }
+          releaseEleven();
+          speakBrowser(rest);
+        };
+
+        // Fail over if neither the download nor the playback moves for a while
+        let mark = '', movedAt = Date.now();
+        job.watchdog = setInterval(() => {
+          const now = job.bytes + ':' + (elAudio ? elAudio.currentTime : 0);
+          if (now !== mark) { mark = now; movedAt = Date.now(); }
+          else if (Date.now() - movedAt > EL_STALL_MS) fallBack(job.broken || 'ElevenLabs stopped responding');
+        }, 500);
+
+        (async () => {
+          let media = null;
+          try {
+            await ensureVoiceGraph();
+            if (run !== speechRun) return;
+            const res = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(elVoiceId()) + '/stream', {
+              method: 'POST',
+              signal: job.controller.signal,
+              headers: { 'xi-api-key': key, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg' },
+              body: JSON.stringify({
+                text: clean,
+                model_id: 'eleven_flash_v2_5',
+                voice_settings: { stability: 0.55, similarity_boost: 0.78, style: 0.15, use_speaker_boost: true }
+              })
+            });
+            if (!res.ok) throw new Error(await elErrorText(res));
+            if (run !== speechRun) return;
+
+            elAudio.onplaying = () => {
+              if (run !== speechRun) return;
+              job.started = true;
+              if (window.__jarvisCore) window.__jarvisCore.readLevel = readVoiceLevel;
+              syncCoreState({ speaking: true });
+              elNote('Speaking with ElevenLabs.');
+            };
+            elAudio.onended = () => {
+              if (run !== speechRun) return;
+              if (job.broken) fallBack(job.broken);
+              else { finishSpeech(run); elNote('ElevenLabs voice OK.'); }
+            };
+            elAudio.onerror = () => fallBack('ElevenLabs audio could not be played');
+            const play = () => elAudio.play().catch((e) => {
+              if (e.name !== 'AbortError') fallBack('Playback was blocked');
+            });
+
+            const MS = window.MediaSource;
+            if (res.body && MS && MS.isTypeSupported('audio/mpeg')) {
+              // True streaming: sound starts with the first MP3 chunk
+              media = new MS();
+              const opened = new Promise((r) => media.addEventListener('sourceopen', r, { once: true }));
+              job.url = URL.createObjectURL(media);
+              elAudio.src = job.url;
+              await opened;
+              const buffer = media.addSourceBuffer('audio/mpeg');
+              const reader = res.body.getReader();
+              play();
+              for (;;) {
+                const { done, value } = await reader.read();
+                if (run !== speechRun) return;
+                if (done) break;
+                job.bytes += value.length;
+                await appendChunk(buffer, value);
+              }
+              if (!job.bytes) throw new Error('ElevenLabs returned no audio');
+              media.endOfStream();
+            } else {
+              const blob = await res.blob();
+              if (run !== speechRun) return;
+              if (!blob.size) throw new Error('ElevenLabs returned no audio');
+              job.bytes = blob.size;
+              job.url = URL.createObjectURL(blob);
+              elAudio.src = job.url;
+              play();
+            }
+          } catch (err) {
+            if (run !== speechRun) return;
+            const reason = err instanceof TypeError ? 'Could not reach ElevenLabs' : err.message;
+            if (job.started && media && media.readyState === 'open') {
+              // Let the buffered audio finish, then the browser voice takes over
+              job.broken = reason;
+              try { media.endOfStream(); } catch (e) { fallBack(reason); }
+            } else {
+              fallBack(reason);
+            }
+          }
+        })();
+      }
+
       function speak(text) {
-        if (!synth) return;
         stopSpeaking();
         const clean = stripSpeechNoise(text);
+        if (!clean) return;
+        const key = elKey();
+        if (key && navigator.onLine !== false) { speakEleven(clean, key); return; }
+        elNote(key ? 'Offline. Using the browser voice.' : 'No ElevenLabs key. Using the browser voice.');
+        speakBrowser(clean);
+      }
+
+      function speakBrowser(clean) {
         const chunks = (clean.match(/[^.!?\n]+[.!?]*\s*/g) || [clean])
           .flatMap((s) => s.match(/.{1,180}(?:\s|$)|\S+/g) || [])
           .map((s) => s.trim()).filter(Boolean);
-        if (!chunks.length) return;
+        if (!synth || !chunks.length) {
+          finishSpeech(speechRun);
+          return;
+        }
         const run = ++speechRun;
         const voice = pickVoice();
-        speaking = true;
+        beginSpeech(clean);
         syncCoreState({ speaking: true });
         if (window.__jarvisCore) window.__jarvisCore.pulseBoundary(0.85);
-        spokenWords = new Set(words(clean));
-        setStatus('Speaking');
-        const finish = () => {
-          if (run !== speechRun) return;
-          clearTimeout(speechSafetyTimer);
-          speaking = false;
-          syncCoreState({ speaking: false });
-          lastSpokeAt = Date.now();
-          liveUtterances = [];
-          setStatus(armed ? 'Listening' : 'Ready');
-          if (!needMic()) stopRecognizer();
-        };
+        const finish = () => finishSpeech(run);
+        clearTimeout(speechSafetyTimer);
         speechSafetyTimer = setTimeout(finish, Math.max(2500, Math.min(45000, clean.length * 85)));
         liveUtterances = chunks.map((chunk, i) => {
           const u = new SpeechSynthesisUtterance(chunk);
@@ -5898,7 +6150,6 @@
           return u;
         });
         liveUtterances.forEach((u) => synth.speak(u));
-        if (voiceAllowed) startRecognizer();
       }
       function looksLikeUser(heard) {
         const w = words(heard);
@@ -6023,6 +6274,31 @@
       window.addEventListener('pagehide', () => {
         stopSpeaking(); stopScreenVision(true); stopCamVision(true);
       });
+
+      // System Controls drawer
+      const sysDrawer = $('sys-drawer');
+      $('el-key-input').value = elKey();
+      $('el-voice-input').value = elVoiceId();
+      document.querySelectorAll('.sys-open').forEach((b) => {
+        b.onclick = () => { sysDrawer.hidden = !sysDrawer.hidden; };
+      });
+      $('sys-close').onclick = () => { sysDrawer.hidden = true; };
+      $('el-key-input').addEventListener('input', () => {
+        const v = $('el-key-input').value.trim();
+        if (v) storeSet(EL_KEY_STORE, v); else storeDel(EL_KEY_STORE);
+        elNote(v ? 'Key saved in this browser.' : 'Key removed.');
+      });
+      $('el-voice-input').addEventListener('input', () => {
+        const v = $('el-voice-input').value.trim();
+        if (v) storeSet(EL_VOICE_STORE, v); else storeDel(EL_VOICE_STORE);
+      });
+      $('el-voice-input').addEventListener('change', () => { $('el-voice-input').value = elVoiceId(); });
+      $('el-test').onclick = () => speak('At your service, sir. All systems online.');
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sysDrawer.hidden = true; });
+      // Unlock audio on the first interaction so wake-word replies can play later
+      const unlockVoice = () => { if (elKey()) voiceCtx(); };
+      document.addEventListener('pointerdown', unlockVoice);
+      document.addEventListener('keydown', unlockVoice);
 
       tickClock();
       showKeyState(!!getKey());
